@@ -35,6 +35,8 @@
             RedBtn = new Button();
             YellowBtn = new Button();
             GreenBtn = new Button();
+            TestCases = new ComboBox();
+            label1 = new Label();
             SuspendLayout();
             // 
             // Display
@@ -102,6 +104,7 @@
             YellowBtn.TabIndex = 5;
             YellowBtn.Text = "<<";
             YellowBtn.UseVisualStyleBackColor = false;
+            YellowBtn.Click += YellowBtn_Click;
             // 
             // GreenBtn
             // 
@@ -115,11 +118,31 @@
             GreenBtn.UseVisualStyleBackColor = false;
             GreenBtn.Click += GreenBtn_Click;
             // 
+            // TestCases
+            // 
+            TestCases.FormattingEnabled = true;
+            TestCases.Location = new Point(145, 218);
+            TestCases.Name = "TestCases";
+            TestCases.Size = new Size(179, 23);
+            TestCases.TabIndex = 7;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(145, 194);
+            label1.Name = "label1";
+            label1.Size = new Size(75, 15);
+            label1.TabIndex = 8;
+            label1.Text = "Specific tests";
+            label1.Click += label1_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(341, 427);
+            Controls.Add(label1);
+            Controls.Add(TestCases);
             Controls.Add(GreenBtn);
             Controls.Add(YellowBtn);
             Controls.Add(RedBtn);
@@ -131,6 +154,7 @@
             Text = "Form1";
             Load += Form1_Load;
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -142,5 +166,7 @@
         private Button RedBtn;
         private Button YellowBtn;
         private Button GreenBtn;
+        private ComboBox TestCases;
+        private Label label1;
     }
 }
