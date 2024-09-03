@@ -24,6 +24,7 @@ namespace PaxSim
                 "improved along the way.",
                 "Pax Terminal Simulator", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
             terminal = Terminal.Create();
+            Text = $"Version: {terminal.Version}";
             terminal.POIID = new POIID("SIMPOIID");
             foreach (string s in terminal.GetAvailableTestCases())
             {
