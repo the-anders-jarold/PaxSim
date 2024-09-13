@@ -31,13 +31,14 @@ namespace PaxSim
                 TestCases.Items.Add(s);
             }
             TestCases.SelectedIndex = TestCases.Items.IndexOf(terminal.CurrentTestCase.ToString());
-            TestCases.SelectedIndexChanged += (s, e) => {
+            TestCases.SelectedIndexChanged += (s, e) =>
+            {
                 terminal.CurrentTestCase = (TestResponse)Enum.Parse(typeof(TestResponse), TestCases.Text);
             };
 
             terminal.DisplayCallback = this;
             terminal.InputRequestCallback = this;
-            
+
             if (terminal.Start())
             {
                 FormClosing += (s, e) => { terminal.Stop(); };
@@ -140,6 +141,22 @@ namespace PaxSim
         private void label1_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void label2_DoubleClick(object sender, EventArgs e)
+        {
+            var configWin = new ConfigWin()
+            {
+                SimConfiguration = terminal.Configuration
+            };
+            configWin.StartPosition = FormStartPosition.CenterParent;
+            if (configWin.ShowDialog() == DialogResult.OK)
+            {
+                terminal.Configuration = configWin.SimConfiguration;
+
+            }
+            configWin.Close();
+            configWin.Dispose();
         }
     }
 }

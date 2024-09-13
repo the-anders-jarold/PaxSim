@@ -37,6 +37,7 @@
             GreenBtn = new Button();
             TestCases = new ComboBox();
             label1 = new Label();
+            label2 = new Label();
             SuspendLayout();
             // 
             // Display
@@ -45,7 +46,7 @@
             Display.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point);
             Display.Location = new Point(12, 12);
             Display.Name = "Display";
-            Display.Size = new Size(317, 170);
+            Display.Size = new Size(317, 153);
             Display.TabIndex = 0;
             Display.Text = "";
             // 
@@ -136,11 +137,23 @@
             label1.Text = "Specific tests";
             label1.Click += label1_Click;
             // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new Point(12, 170);
+            label2.Name = "label2";
+            label2.Size = new Size(16, 15);
+            label2.TabIndex = 9;
+            label2.Text = "...";
+            label2.TextAlign = ContentAlignment.BottomLeft;
+            label2.DoubleClick += label2_DoubleClick;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(341, 427);
+            Controls.Add(label2);
             Controls.Add(label1);
             Controls.Add(TestCases);
             Controls.Add(GreenBtn);
@@ -168,5 +181,6 @@
         private Button GreenBtn;
         private ComboBox TestCases;
         private Label label1;
+        private Label label2;
     }
 }
