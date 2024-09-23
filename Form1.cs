@@ -4,7 +4,7 @@ using PaxTrmSimLib.Nexo;
 using PaxTrmSimLib.Nexo.NexoTypes;
 namespace PaxSim
 {
-    public partial class Form1 : Form, IUpdateDisplay, IInputRequest
+    public partial class Form1 : Form, ITerminalCallbacks
     {
         ITerminal? terminal;
         UICurrentInputRequest? CurrentInputRequest;
@@ -35,9 +35,7 @@ namespace PaxSim
             {
                 terminal.CurrentTestCase = (TestResponse)Enum.Parse(typeof(TestResponse), TestCases.Text);
             };
-
-            terminal.DisplayCallback = this;
-            terminal.InputRequestCallback = this;
+            terminal.TerminalCallbacks = this;
 
             if (terminal.Start())
             {
@@ -81,7 +79,18 @@ namespace PaxSim
             }
             else Display.Focus();
         }
-
+        public void UpdateTestCase()
+        {
+            if (TestCases.InvokeRequired)
+            {
+                Action testCaseUpdate = delegate { UpdateTestCase(); };
+                TestCases.Invoke(testCaseUpdate);
+            }
+            else
+            {
+                TestCases.SelectedIndex = TestCases.Items.IndexOf(terminal.CurrentTestCase.ToString());
+            }
+        }
         private async void ICCBtn_Click(object sender, EventArgs e)
         {
             if (ICCBtn.Text == "Insert Card")

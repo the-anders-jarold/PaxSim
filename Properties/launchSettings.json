@@ -1,0 +1,9 @@
+{
+  "profiles": {
+    "PaxSim": {
+      "commandName": "Project",
+      "workingDirectory": "C:\\git\\PaxSim\\bin\\Debug\\net6.0-windows",
+      "hotReloadEnabled": false
+    }
+  }
+}
