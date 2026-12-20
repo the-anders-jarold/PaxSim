@@ -74,10 +74,14 @@ namespace PaxSim
         {
             if (Display.InvokeRequired)
             {
-                Action focusDisplay = delegate { Display.Focus(); };
+                Action focusDisplay = delegate { FocusDisplay(); };
                 Display.Invoke(focusDisplay);
             }
-            else Display.Focus();
+            else
+            {
+                Application.OpenForms[this.Name].Focus();
+                Display.Focus();
+            }
         }
         public void UpdateTestCase()
         {
@@ -156,12 +160,12 @@ namespace PaxSim
         {
             var configWin = new ConfigWin()
             {
-                SimConfiguration = terminal.Configuration
+                TrmConfiguration = terminal.Configuration
             };
             configWin.StartPosition = FormStartPosition.CenterParent;
             if (configWin.ShowDialog() == DialogResult.OK)
             {
-                terminal.Configuration = configWin.SimConfiguration;
+                terminal.Configuration = configWin.TrmConfiguration;
 
             }
             configWin.Close();

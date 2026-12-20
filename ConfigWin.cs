@@ -18,7 +18,7 @@ namespace PaxSim
         {
             InitializeComponent();
         }
-        private SimConfiguration simConfiguration = new SimConfiguration();
+        private TrmConfiguration simConfiguration = new TrmConfiguration();
 
         private void ConfigWin_Load(object sender, EventArgs e)
         {
@@ -30,7 +30,7 @@ namespace PaxSim
 
         }
 
-        public SimConfiguration SimConfiguration
+        public TrmConfiguration TrmConfiguration
         {
             get
             {
